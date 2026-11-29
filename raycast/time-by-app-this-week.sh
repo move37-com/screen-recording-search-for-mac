@@ -1,0 +1,18 @@
+#!/bin/bash
+# Required parameters:
+# @raycast.schemaVersion 1
+# @raycast.title Time By App This Week
+# @raycast.mode fullOutput
+# Optional parameters:
+# @raycast.packageName ReMynd
+# Documentation:
+# @raycast.description Where your time went by app over the last 7 days.
+# @raycast.author ReMynd
+# @raycast.authorURL https://remyndai.com/cli/
+
+REMYND="${REMYND:-$HOME/.local/bin/remynd}"
+if [[ ! -x "$REMYND" ]]; then
+  echo "remynd CLI not found at $REMYND. In ReMynd, open Settings > Integrations and turn on the Claude or Codex & ChatGPT switch."
+  exit 1
+fi
+"$REMYND" apps 7
